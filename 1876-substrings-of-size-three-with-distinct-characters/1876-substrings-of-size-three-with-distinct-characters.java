@@ -7,13 +7,7 @@ class Solution {
             char sec = s.charAt(i+1);
             char third = s.charAt(i+2);
  
-            HashSet<Character> set = new HashSet<>();
-
-            set.add(first);
-            set.add(sec);
-            set.add(third);
-
-            if(set.size() == 3) count++;            
+            if(first!=sec && sec!=third && third!=first) count++;      
         }
         return count;
     }
