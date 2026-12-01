@@ -1,20 +1,18 @@
 class Solution {
     public int numberOfBeams(String[] bank) {
-        List<Integer> list = new ArrayList<>();
-
+       // List<Integer> list = new ArrayList<>();
+       int sum = 0 ;
+       int prevcount = 0;
         for(String s : bank){
-            int count = 0 ;
+            int currcount = 0 ;
 
             for(char ch : s.toCharArray()){
-                if(ch == '1') count++;
+                if(ch == '1') currcount++;
             }
-            if(count !=0 ) list.add(count);
-        }
-        int sum = 0 ;
-        if(list.size()<=1)return 0;
-
-        for(int i=0 ; i<list.size()-1 ;i++){
-            sum += list.get(i)*list.get(i+1);
+            if(currcount > 0 ) {
+                sum += prevcount * currcount;
+                prevcount = currcount;
+            }
         }
         return sum;
     }
